@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10263f">
+  <meta name="description" content="Recherche locale dans les codes produits de l'annexe I et les codes documentaires RDUE.">
+  <title>RDUE | Assistant douanier</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="data.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">R</div>
+      <div>
+        <p class="eyebrow">Règlement (UE) 2023/1115</p>
+        <h1>RDUE <span>Assistant douanier</span></h1>
+      </div>
+    </div>
+    <div class="header-meta">
+      <span class="live-dot" aria-hidden="true"></span>
+      <span id="dataset-summary">Chargement de la base…</span>
+    </div>
+  </header>
+
+  <nav class="tabs" aria-label="Sections de l'application">
+    <button class="tab active" type="button" data-page="search">Produits</button>
+    <button class="tab" type="button" data-page="documents">Codes documentaires</button>
+    <button class="tab" type="button" data-page="favorites">Favoris <span class="tab-count" id="favorite-count">0</span></button>
+    <button class="tab" type="button" data-page="compare">Comparaison</button>
+    <button class="tab" type="button" data-page="history">Historique</button>
+    <button class="tab" type="button" data-page="help">À propos</button>
+  </nav>
+
+  <main>
+    <section class="page active" id="page-search" aria-labelledby="search-title">
+      <div class="page-heading">
+        <div>
+          <p class="eyebrow">Annexe I</p>
+          <h2 id="search-title">Rechercher un produit</h2>
+        </div>
+        <p class="heading-note">Codes douaniers, désignations et matières premières</p>
+      </div>
+      <div class="search-panel">
+        <label class="search-box">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <span class="sr-only">Rechercher un code ou un produit</span>
+          <input id="product-query" type="search" placeholder="Ex. 0901, pneumatiques, bois scié…" autocomplete="off">
+          <kbd>Entrée</kbd>
+        </label>
+        <div class="filters">
+          <label>Matière première
+            <select id="family-filter"><option value="">Toutes les matières</option></select>
+          </label>
+          <label>Date d'application
+            <select id="date-filter">
+              <option value="">Toutes les dates</option>
+              <option value="30/12/2026">30/12/2026</option>
+              <option value="30/12/2027">30/12/2027</option>
+            </select>
+          </label>
+          <label>Trier par
+            <select id="product-sort">
+              <option value="relevance">Pertinence</option>
+              <option value="code">Code</option>
+              <option value="family">Famille</option>
+              <option value="date">Date</option>
+            </select>
+          </label>
+          <label class="check-filter"><input id="ex-filter" type="checkbox"> EX uniquement</label>
+          <label class="check-filter"><input id="condition-filter" type="checkbox"> Avec exclusions / conditions</label>
+          <button class="button button-quiet" id="reset-products" type="button">Réinitialiser</button>
+        </div>
+      </div>
+      <div class="results-summary"><strong id="product-count">0 résultat</strong><span>Choisissez une ligne pour consulter sa fiche.</span></div>
+      <div class="split-layout">
+        <div class="list-card">
+          <div class="table-head product-grid"><span>Code</span><span>Matière</span><span>Ex.</span><span>Date</span><span>Désignation française indicative</span></div>
+          <div class="result-list" id="product-results" aria-live="polite"></div>
+        </div>
+        <article class="detail-card" id="product-detail" aria-live="polite">
+          <div class="empty-state">
+            <span class="empty-icon" aria-hidden="true">⌕</span>
+            <h3>Fiche produit</h3>
+            <p>Saisissez un code (0901, 4011…) ou un mot-clé (café, pneus, bois).</p>
+          </div>
+        </article>
+      </div>
+      <div class="section-actions"><button class="button button-quiet" id="export-products" type="button">Exporter les résultats en CSV</button></div>
+    </section>
+
+    <section class="page" id="page-documents" aria-labelledby="documents-title" hidden>
+      <div class="page-heading">
+        <div><p class="eyebrow">Déclaration en douane</p><h2 id="documents-title">Codes documentaires</h2></div>
+        <p class="heading-note">Déclarations et codes libératoires</p>
+      </div>
+      <div class="search-panel">
+        <label class="search-box">
+          <span class="search-icon" aria-hidden="true">⌕</span><span class="sr-only">Rechercher un code documentaire</span>
+          <input id="document-query" type="search" placeholder="Ex. C716, Y129, échantillons, réimportation…" autocomplete="off">
+        </label>
+        <div class="filters">
+          <label>Type
+            <select id="document-type"><option value="">Tous les types</option><option value="Déclaration">Déclaration</option><option value="Libératoire">Libératoire</option></select>
+          </label>
+          <label>Régime
+            <select id="document-regime">
+              <option value="">Tous les régimes</option><option value="I">Importation</option><option value="E">Exportation</option><option value="R">Réimportation</option>
+            </select>
+          </label>
+          <button class="button button-quiet" id="reset-documents" type="button">Réinitialiser</button>
+        </div>
+      </div>
+      <div class="results-summary"><strong id="document-count">0 code</strong><span>Le code à utiliser dépend de la situation réelle.</span></div>
+      <div class="split-layout document-layout">
+        <div class="list-card">
+          <div class="table-head document-grid"><span>Code</span><span>Type</span><span>Régime</span></div>
+          <div class="result-list" id="document-results" aria-live="polite"></div>
+        </div>
+        <article class="detail-card document-detail" id="document-detail" aria-live="polite">
+          <div class="empty-state"><span class="empty-icon" aria-hidden="true">§</span><h3>Code documentaire</h3><p>Choisissez un code pour consulter son intitulé et ses conditions d'utilisation.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="page" id="page-favorites" aria-labelledby="favorites-title" hidden>
+      <div class="page-heading"><div><p class="eyebrow">Enregistrés sur cet appareil</p><h2 id="favorites-title">Favoris</h2></div><p class="heading-note">Les favoris restent dans ce navigateur.</p></div>
+      <div id="favorite-list" class="wide-list"></div>
+    </section>
+
+    <section class="page" id="page-compare" aria-labelledby="compare-title" hidden>
+      <div class="page-heading"><div><p class="eyebrow">Jusqu'à 3 produits</p><h2 id="compare-title">Comparaison</h2></div><button class="button button-quiet" id="clear-compare" type="button">Vider la comparaison</button></div>
+      <div id="comparison" class="comparison-wrap"></div>
+    </section>
+
+    <section class="page" id="page-history" aria-labelledby="history-title" hidden>
+      <div class="page-heading"><div><p class="eyebrow">20 recherches récentes</p><h2 id="history-title">Historique</h2></div><button class="button button-quiet" id="clear-history" type="button">Effacer l'historique</button></div>
+      <div id="history-list" class="wide-list"></div>
+    </section>
+
+    <section class="page" id="page-help" aria-labelledby="help-title" hidden>
+      <div class="page-heading"><div><p class="eyebrow">Repères et limites</p><h2 id="help-title">À propos de l'outil</h2></div></div>
+      <div class="help-layout">
+        <aside class="help-menu" aria-label="Rubriques d'aide">
+          <button class="help-choice active" type="button" data-help="commodities">Les 7 matières premières</button>
+          <button class="help-choice" type="button" data-help="codes">Code normal et code EX</button>
+          <button class="help-choice" type="button" data-help="process">Diligence raisonnable</button>
+          <button class="help-choice" type="button" data-help="dates">Dates et vérifications</button>
+        </aside>
+        <article class="help-content" id="help-content"></article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>Outil de recherche documentaire — il ne détermine pas l'assujettissement d'une marchandise.</span>
+    <span>Traductions françaises indicatives, non officielles.</span>
+  </footer>
+  <div class="status-toast" id="status" role="status" aria-live="polite"></div>
+</body>
+</html>
