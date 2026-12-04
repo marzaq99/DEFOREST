@@ -1,10 +1,12 @@
 # RDUE Assistant douanier
 
-Application web statique en français pour rechercher les produits de l'annexe I et les codes documentaires présents dans la base du projet.
+Application web statique en français et en anglais pour rechercher les produits de l'annexe I et les codes documentaires présents dans la base du projet.
 
 ## Utilisation
 
 Ouvrez `index.html` dans un navigateur. Les recherches, filtres, fiches, favoris, comparaison, historique et export CSV fonctionnent sans installation.
+
+Utilisez le sélecteur de langue en haut de l'application pour passer du français à l'anglais. La langue choisie est enregistrée dans ce navigateur.
 
 Les favoris, recherches récentes et comparaisons sont stockés localement dans le navigateur. Ils ne sont pas envoyés à un serveur.
 

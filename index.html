@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#10263f">
-  <meta name="description" content="Recherche locale dans les codes produits de l'annexe I et les codes documentaires RDUE.">
-  <title>RDUE | Assistant douanier</title>
+  <meta name="description" id="meta-description" content="Recherche locale dans les codes produits de l'annexe I et les codes documentaires RDUE.">
+  <title id="page-title">RDUE | Assistant douanier</title>
   <link rel="stylesheet" href="style.css">
   <script src="data.js" defer></script>
   <script src="app.js" defer></script>
@@ -16,138 +16,144 @@
       <div class="brand-mark" aria-hidden="true">R</div>
       <div>
         <p class="eyebrow">Règlement (UE) 2023/1115</p>
-        <h1>RDUE <span>Assistant douanier</span></h1>
+          <h1>RDUE <span data-i18n="brandSubtitle">Assistant douanier</span></h1>
       </div>
     </div>
     <div class="header-meta">
+        <label class="language-picker"><span data-i18n="languageLabel">Langue</span>
+          <select id="language-select" aria-label="Langue">
+            <option value="fr">Français</option>
+            <option value="en">English</option>
+          </select>
+        </label>
       <span class="live-dot" aria-hidden="true"></span>
       <span id="dataset-summary">Chargement de la base…</span>
     </div>
   </header>
 
-  <nav class="tabs" aria-label="Sections de l'application">
-    <button class="tab active" type="button" data-page="search">Produits</button>
-    <button class="tab" type="button" data-page="documents">Codes documentaires</button>
-    <button class="tab" type="button" data-page="favorites">Favoris <span class="tab-count" id="favorite-count">0</span></button>
-    <button class="tab" type="button" data-page="compare">Comparaison</button>
-    <button class="tab" type="button" data-page="history">Historique</button>
-    <button class="tab" type="button" data-page="help">À propos</button>
+  <nav class="tabs" aria-label="Sections de l'application" data-i18n-aria="tabsLabel">
+    <button class="tab active" type="button" data-page="search"><span data-i18n="tabProducts">Produits</span></button>
+    <button class="tab" type="button" data-page="documents"><span data-i18n="tabDocuments">Codes documentaires</span></button>
+    <button class="tab" type="button" data-page="favorites"><span data-i18n="tabFavorites">Favoris</span> <span class="tab-count" id="favorite-count">0</span></button>
+    <button class="tab" type="button" data-page="compare"><span data-i18n="tabCompare">Comparaison</span></button>
+    <button class="tab" type="button" data-page="history"><span data-i18n="tabHistory">Historique</span></button>
+    <button class="tab" type="button" data-page="help"><span data-i18n="tabAbout">À propos</span></button>
   </nav>
 
   <main>
     <section class="page active" id="page-search" aria-labelledby="search-title">
       <div class="page-heading">
         <div>
-          <p class="eyebrow">Annexe I</p>
-          <h2 id="search-title">Rechercher un produit</h2>
+          <p class="eyebrow" data-i18n="annexOne">Annexe I</p>
+          <h2 id="search-title" data-i18n="searchTitle">Rechercher un produit</h2>
         </div>
-        <p class="heading-note">Codes douaniers, désignations et matières premières</p>
+        <p class="heading-note" data-i18n="searchSubtitle">Codes douaniers, désignations et matières premières</p>
       </div>
       <div class="search-panel">
         <label class="search-box">
           <span class="search-icon" aria-hidden="true">⌕</span>
-          <span class="sr-only">Rechercher un code ou un produit</span>
-          <input id="product-query" type="search" placeholder="Ex. 0901, pneumatiques, bois scié…" autocomplete="off">
-          <kbd>Entrée</kbd>
+          <span class="sr-only" data-i18n="productSearchLabel">Rechercher un code ou un produit</span>
+          <input id="product-query" type="search" placeholder="Ex. 0901, pneumatiques, bois scié…" data-i18n-placeholder="productSearchPlaceholder" autocomplete="off">
+          <kbd data-i18n="enterKey">Entrée</kbd>
         </label>
         <div class="filters">
-          <label>Matière première
-            <select id="family-filter"><option value="">Toutes les matières</option></select>
+          <label><span data-i18n="familyLabel">Matière première</span>
+            <select id="family-filter"><option value="" data-i18n="allFamilies">Toutes les matières</option></select>
           </label>
-          <label>Date d'application
+          <label><span data-i18n="dateLabel">Date d'application</span>
             <select id="date-filter">
-              <option value="">Toutes les dates</option>
+              <option value="" data-i18n="allDates">Toutes les dates</option>
               <option value="30/12/2026">30/12/2026</option>
               <option value="30/12/2027">30/12/2027</option>
             </select>
           </label>
-          <label>Trier par
+          <label><span data-i18n="sortLabel">Trier par</span>
             <select id="product-sort">
-              <option value="relevance">Pertinence</option>
-              <option value="code">Code</option>
-              <option value="family">Famille</option>
-              <option value="date">Date</option>
+              <option value="relevance" data-i18n="sortRelevance">Pertinence</option>
+              <option value="code" data-i18n="sortCode">Code</option>
+              <option value="family" data-i18n="sortFamily">Famille</option>
+              <option value="date" data-i18n="sortDate">Date</option>
             </select>
           </label>
-          <label class="check-filter"><input id="ex-filter" type="checkbox"> EX uniquement</label>
-          <label class="check-filter"><input id="condition-filter" type="checkbox"> Avec exclusions / conditions</label>
-          <button class="button button-quiet" id="reset-products" type="button">Réinitialiser</button>
+          <label class="check-filter"><input id="ex-filter" type="checkbox"> <span data-i18n="exOnly">EX uniquement</span></label>
+          <label class="check-filter"><input id="condition-filter" type="checkbox"> <span data-i18n="conditionsOnly">Avec exclusions / conditions</span></label>
+          <button class="button button-quiet" id="reset-products" type="button" data-i18n="reset">Réinitialiser</button>
         </div>
       </div>
-      <div class="results-summary"><strong id="product-count">0 résultat</strong><span>Choisissez une ligne pour consulter sa fiche.</span></div>
+      <div class="results-summary"><strong id="product-count">0 résultat</strong><span data-i18n="productResultsHint">Choisissez une ligne pour consulter sa fiche.</span></div>
       <div class="split-layout">
         <div class="list-card">
-          <div class="table-head product-grid"><span>Code</span><span>Matière</span><span>Ex.</span><span>Date</span><span>Désignation française indicative</span></div>
+          <div class="table-head product-grid"><span data-i18n="code">Code</span><span data-i18n="family">Matière</span><span>Ex.</span><span data-i18n="date">Date</span><span data-i18n="productDesignation">Désignation française indicative</span></div>
           <div class="result-list" id="product-results" aria-live="polite"></div>
         </div>
         <article class="detail-card" id="product-detail" aria-live="polite">
           <div class="empty-state">
             <span class="empty-icon" aria-hidden="true">⌕</span>
-            <h3>Fiche produit</h3>
-            <p>Saisissez un code (0901, 4011…) ou un mot-clé (café, pneus, bois).</p>
+            <h3 data-i18n="productCardTitle">Fiche produit</h3>
+            <p data-i18n="productCardHint">Saisissez un code (0901, 4011…) ou un mot-clé (café, pneus, bois).</p>
           </div>
         </article>
       </div>
-      <div class="section-actions"><button class="button button-quiet" id="export-products" type="button">Exporter les résultats en CSV</button></div>
+      <div class="section-actions"><button class="button button-quiet" id="export-products" type="button" data-i18n="exportCsv">Exporter les résultats en CSV</button></div>
     </section>
 
     <section class="page" id="page-documents" aria-labelledby="documents-title" hidden>
       <div class="page-heading">
-        <div><p class="eyebrow">Déclaration en douane</p><h2 id="documents-title">Codes documentaires</h2></div>
-        <p class="heading-note">Déclarations et codes libératoires</p>
+        <div><p class="eyebrow" data-i18n="customsDeclaration">Déclaration en douane</p><h2 id="documents-title" data-i18n="documentsTitle">Codes documentaires</h2></div>
+        <p class="heading-note" data-i18n="documentsSubtitle">Déclarations et codes libératoires</p>
       </div>
       <div class="search-panel">
         <label class="search-box">
-          <span class="search-icon" aria-hidden="true">⌕</span><span class="sr-only">Rechercher un code documentaire</span>
-          <input id="document-query" type="search" placeholder="Ex. C716, Y129, échantillons, réimportation…" autocomplete="off">
+          <span class="search-icon" aria-hidden="true">⌕</span><span class="sr-only" data-i18n="documentSearchLabel">Rechercher un code documentaire</span>
+          <input id="document-query" type="search" placeholder="Ex. C716, Y129, échantillons, réimportation…" data-i18n-placeholder="documentSearchPlaceholder" autocomplete="off">
         </label>
         <div class="filters">
-          <label>Type
-            <select id="document-type"><option value="">Tous les types</option><option value="Déclaration">Déclaration</option><option value="Libératoire">Libératoire</option></select>
+          <label><span data-i18n="typeLabel">Type</span>
+            <select id="document-type"><option value="" data-i18n="allTypes">Tous les types</option><option value="Déclaration" data-i18n="declaration">Déclaration</option><option value="Libératoire" data-i18n="release">Libératoire</option></select>
           </label>
-          <label>Régime
+          <label><span data-i18n="regimeLabel">Régime</span>
             <select id="document-regime">
-              <option value="">Tous les régimes</option><option value="I">Importation</option><option value="E">Exportation</option><option value="R">Réimportation</option>
+              <option value="" data-i18n="allRegimes">Tous les régimes</option><option value="I" data-i18n="import">Importation</option><option value="E" data-i18n="export">Exportation</option><option value="R" data-i18n="reimport">Réimportation</option>
             </select>
           </label>
-          <button class="button button-quiet" id="reset-documents" type="button">Réinitialiser</button>
+          <button class="button button-quiet" id="reset-documents" type="button" data-i18n="reset">Réinitialiser</button>
         </div>
       </div>
-      <div class="results-summary"><strong id="document-count">0 code</strong><span>Le code à utiliser dépend de la situation réelle.</span></div>
+      <div class="results-summary"><strong id="document-count">0 code</strong><span data-i18n="documentResultsHint">Le code à utiliser dépend de la situation réelle.</span></div>
       <div class="split-layout document-layout">
         <div class="list-card">
-          <div class="table-head document-grid"><span>Code</span><span>Type</span><span>Régime</span></div>
+          <div class="table-head document-grid"><span data-i18n="code">Code</span><span data-i18n="typeLabel">Type</span><span data-i18n="regimeLabel">Régime</span></div>
           <div class="result-list" id="document-results" aria-live="polite"></div>
         </div>
         <article class="detail-card document-detail" id="document-detail" aria-live="polite">
-          <div class="empty-state"><span class="empty-icon" aria-hidden="true">§</span><h3>Code documentaire</h3><p>Choisissez un code pour consulter son intitulé et ses conditions d'utilisation.</p></div>
+          <div class="empty-state"><span class="empty-icon" aria-hidden="true">§</span><h3 data-i18n="documentCardTitle">Code documentaire</h3><p data-i18n="documentCardHint">Choisissez un code pour consulter son intitulé et ses conditions d'utilisation.</p></div>
         </article>
       </div>
     </section>
 
     <section class="page" id="page-favorites" aria-labelledby="favorites-title" hidden>
-      <div class="page-heading"><div><p class="eyebrow">Enregistrés sur cet appareil</p><h2 id="favorites-title">Favoris</h2></div><p class="heading-note">Les favoris restent dans ce navigateur.</p></div>
+      <div class="page-heading"><div><p class="eyebrow" data-i18n="savedLocally">Enregistrés sur cet appareil</p><h2 id="favorites-title" data-i18n="favoritesTitle">Favoris</h2></div><p class="heading-note" data-i18n="favoritesSubtitle">Les favoris restent dans ce navigateur.</p></div>
       <div id="favorite-list" class="wide-list"></div>
     </section>
 
     <section class="page" id="page-compare" aria-labelledby="compare-title" hidden>
-      <div class="page-heading"><div><p class="eyebrow">Jusqu'à 3 produits</p><h2 id="compare-title">Comparaison</h2></div><button class="button button-quiet" id="clear-compare" type="button">Vider la comparaison</button></div>
+      <div class="page-heading"><div><p class="eyebrow" data-i18n="upToThree">Jusqu'à 3 produits</p><h2 id="compare-title" data-i18n="compareTitle">Comparaison</h2></div><button class="button button-quiet" id="clear-compare" type="button" data-i18n="clearComparison">Vider la comparaison</button></div>
       <div id="comparison" class="comparison-wrap"></div>
     </section>
 
     <section class="page" id="page-history" aria-labelledby="history-title" hidden>
-      <div class="page-heading"><div><p class="eyebrow">20 recherches récentes</p><h2 id="history-title">Historique</h2></div><button class="button button-quiet" id="clear-history" type="button">Effacer l'historique</button></div>
+      <div class="page-heading"><div><p class="eyebrow" data-i18n="recentSearches">20 recherches récentes</p><h2 id="history-title" data-i18n="historyTitle">Historique</h2></div><button class="button button-quiet" id="clear-history" type="button" data-i18n="clearHistory">Effacer l'historique</button></div>
       <div id="history-list" class="wide-list"></div>
     </section>
 
     <section class="page" id="page-help" aria-labelledby="help-title" hidden>
-      <div class="page-heading"><div><p class="eyebrow">Repères et limites</p><h2 id="help-title">À propos de l'outil</h2></div></div>
+      <div class="page-heading"><div><p class="eyebrow" data-i18n="guidanceAndLimits">Repères et limites</p><h2 id="help-title" data-i18n="aboutTitle">À propos de l'outil</h2></div></div>
       <div class="help-layout">
-        <aside class="help-menu" aria-label="Rubriques d'aide">
-          <button class="help-choice active" type="button" data-help="commodities">Les 7 matières premières</button>
-          <button class="help-choice" type="button" data-help="codes">Code normal et code EX</button>
-          <button class="help-choice" type="button" data-help="process">Diligence raisonnable</button>
-          <button class="help-choice" type="button" data-help="dates">Dates et vérifications</button>
+        <aside class="help-menu" aria-label="Rubriques d'aide" data-i18n-aria="helpTopics">
+          <button class="help-choice active" type="button" data-help="commodities" data-i18n="helpCommodities">Les 7 matières premières</button>
+          <button class="help-choice" type="button" data-help="codes" data-i18n="helpCodes">Code normal et code EX</button>
+          <button class="help-choice" type="button" data-help="process" data-i18n="helpProcess">Diligence raisonnable</button>
+          <button class="help-choice" type="button" data-help="dates" data-i18n="helpDates">Dates et vérifications</button>
         </aside>
         <article class="help-content" id="help-content"></article>
       </div>
@@ -155,8 +161,8 @@
   </main>
 
   <footer>
-    <span>Outil de recherche documentaire — il ne détermine pas l'assujettissement d'une marchandise.</span>
-    <span>Traductions françaises indicatives, non officielles.</span>
+    <span data-i18n="footerDisclaimer">Outil de recherche documentaire. Il ne détermine pas l'assujettissement d'une marchandise.</span>
+    <span data-i18n="footerTranslation">Traductions françaises indicatives, non officielles.</span>
   </footer>
   <div class="status-toast" id="status" role="status" aria-live="polite"></div>
 </body>

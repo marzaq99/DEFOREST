@@ -56,7 +56,9 @@ button { cursor: pointer; }
 .brand h1 span { color: #c5d5e7; font-weight: 450; }
 .eyebrow { margin: 0 0 5px; color: var(--blue); font-size: 10px; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
 .brand .eyebrow { margin: 0; color: #a9bfd8; }
-.header-meta { display: flex; align-items: center; gap: 9px; color: #d0dbe7; font-size: 12px; }
+.header-meta { display: flex; align-items: center; gap: 12px; color: #d0dbe7; font-size: 12px; }
+.language-picker { display: flex; align-items: center; gap: 7px; color: #d0dbe7; font-size: 11px; }
+.language-picker select { min-height: 31px; padding: 0 25px 0 9px; border: 1px solid rgb(255 255 255 / 27%); border-radius: 6px; background: var(--navy-soft); color: white; font-size: 11px; }
 .live-dot { width: 8px; height: 8px; border-radius: 50%; background: #64d49a; box-shadow: 0 0 0 4px rgb(100 212 154 / 14%); }
 
 .tabs {
